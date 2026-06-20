@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SignalLedger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span>SL</span>
+          <div>
+            <strong>SignalLedger</strong>
+            <small>Revenue proof system</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main views">
+          <button class="nav-button active" type="button" data-view="command">Command center</button>
+          <button class="nav-button" type="button" data-view="accounts">Account signals</button>
+          <button class="nav-button" type="button" data-view="content">Content proof</button>
+          <button class="nav-button" type="button" data-view="ai">AI visibility</button>
+          <button class="nav-button" type="button" data-view="leadership">Leadership report</button>
+        </nav>
+
+        <div class="source-box">
+          <p>Data state</p>
+          <strong id="dataState">Demo data ready</strong>
+          <small id="dataStateNote">Sign in to save proof reports to Supabase.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Built for IT marketing teams</p>
+            <h1>Find what creates sales opportunities</h1>
+          </div>
+          <div class="top-actions">
+            <button id="authToggleButton" class="secondary" type="button">Sign in</button>
+            <button id="refreshButton" class="secondary" type="button">Refresh signals</button>
+            <button id="exportButton" type="button">Export proof report</button>
+          </div>
+        </header>
+
+        <section id="authPanel" class="auth-panel" aria-label="Account access" hidden>
+          <form id="authForm" class="auth-form">
+            <div>
+              <label for="emailInput">Work email</label>
+              <input id="emailInput" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label for="passwordInput">Password</label>
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="6" required>
+            </div>
+            <div class="auth-actions">
+              <button id="signInButton" type="submit">Sign in</button>
+              <button id="signUpButton" class="secondary" type="button">Create account</button>
+            </div>
+          </form>
+          <div id="authMessage" class="auth-message" role="status"></div>
+        </section>
+
+        <section class="summary" aria-label="Product focus">
+          <div>
+            <p>Main problem</p>
+            <strong>Marketing teams cannot clearly prove which work creates sales opportunities.</strong>
+          </div>
+          <div>
+            <p>Unique edge</p>
+            <strong>A private buyer truth graph that learns from each customer's own history.</strong>
+          </div>
+          <div>
+            <p>Best buyer</p>
+            <strong>IT companies with long sales cycles and many people involved in each deal.</strong>
+          </div>
+        </section>
+
+        <section id="command" class="view active">
+          <div class="grid command-grid">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Accounts to watch</h2>
+                <p id="lastUpdated">Updated now</p>
+              </div>
+              <div id="accountList" class="account-list"></div>
+            </section>
+
+            <section class="panel detail-panel">
+              <div class="section-title">
+                <div>
+                  <h2 id="accountName">Account</h2>
+                  <p id="accountStatus">Status</p>
+                </div>
+                <span id="fitBadge" class="badge">Fit</span>
+              </div>
+
+              <div class="metrics">
+                <div>
+                  <span>Buying signal</span>
+                  <strong id="signalScore">0</strong>
+                </div>
+                <div>
+                  <span>Content impact</span>
+                  <strong id="contentImpact">0</strong>
+                </div>
+                <div>
+                  <span>AI visibility</span>
+                  <strong id="aiVisibility">0</strong>
+                </div>
+                <div>
+                  <span>Sales readiness</span>
+                  <strong id="salesReadiness">0</strong>
+                </div>
+              </div>
+
+              <div class="two-column">
+                <div>
+                  <h3>Buyer signal timeline</h3>
+                  <ul id="timeline" class="timeline"></ul>
+                </div>
+                <div>
+                  <h3>Suggested next action</h3>
+                  <div id="nextAction" class="action-box"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="accounts" class="view">
+          <section class="panel">
+            <div class="section-title">
+              <h2>Private buyer truth graph</h2>
+              <p>Signals joined by account</p>
+            </div>
+            <div id="truthGraph" class="truth-graph"></div>
+          </section>
+        </section>
+
+        <section id="content" class="view">
+          <section class="panel">
+            <div class="section-title">
+              <h2>Content proof</h2>
+              <p>Which assets helped a buyer move forward</p>
+            </div>
+            <div id="contentTable" class="data-table"></div>
+          </section>
+        </section>
+
+        <section id="ai" class="view">
+          <section class="panel">
+            <div class="section-title">
+              <h2>AI visibility tracker</h2>
+              <p>Where public answers may shape buyer belief</p>
+            </div>
+            <div id="aiTable" class="data-table"></div>
+          </section>
+        </section>
+
+        <section id="leadership" class="view">
+          <section class="panel proof">
+            <div class="section-title">
+              <h2>Leadership proof report</h2>
+              <p>Plain-English summary</p>
+            </div>
+            <div id="proofText" class="proof-text"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
